@@ -1,0 +1,17 @@
+
+{
+  "name": "step-counter",
+  "version": "0.1.0",
+  "description": "Step counter app for the ATU DevOps project",
+  "main": "src/stepCounter.js",
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "docs": "jsdoc src -d docs/api",
+    "lint": "eslint ."
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
