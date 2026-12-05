@@ -38,8 +38,16 @@ function updateDisplay() {
 
 // Add 1,000 steps
 document.getElementById("addSteps").addEventListener("click", () => {
-    counter.addSteps(1000);
-    updateDisplay();
+    try {
+        const totalSteps = counter.addSteps(1000);
+
+        console.info(`[Step Counter] Added 1,000 steps. Total: ${totalSteps}`);
+
+        updateDisplay();
+    } catch (error) {
+        console.error("[Step Counter] Failed to add steps:", error);
+        alert("Unable to add steps. Please try again.");
+    }
 });
 
 // Update the daily goal
@@ -50,8 +58,12 @@ document.getElementById("updateGoal").addEventListener("click", () => {
 
     try {
         counter.setDailyGoal(newGoal);
+
+        console.info(`[Step Counter] Daily goal updated to ${newGoal} steps.`);
+
         updateDisplay();
     } catch (error) {
+        console.warn("[Step Counter] Invalid daily goal:", error.message);
         alert(error.message);
     }
 });
@@ -59,14 +71,28 @@ document.getElementById("updateGoal").addEventListener("click", () => {
 // Finish the day and save the steps to history
 document.getElementById("endDay").addEventListener("click", () => {
     if (!confirm("Are you sure you want to finish today?")) {
+        console.info("[Step Counter] Finish day cancelled by user.");
         return;
     }
 
-    counter.endDay(getToday());
-    updateDisplay();
-    updateWeeklySummary();
+    try {
+        const completedSteps = counter.steps;
+        const today = getToday();
 
-    alert("Today's steps have been saved to history.");
+        counter.endDay(today);
+
+        console.info(
+            `[Step Counter] Day completed. ${completedSteps} steps saved for ${today}.`
+        );
+
+        updateDisplay();
+        updateWeeklySummary();
+
+        alert("Today's steps have been saved to history.");
+    } catch (error) {
+        console.error("[Step Counter] Failed to save daily history:", error);
+        alert("Unable to save today's steps. Please try again.");
+    }
 });
 
 // Display the weekly activity summary
@@ -88,3 +114,5 @@ function updateWeeklySummary() {
 // Display initial information
 updateDisplay();
 updateWeeklySummary();
+
+console.info("[Step Counter] Application started successfully.");
